@@ -1,59 +1,224 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Project Management
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem manajemen proyek berbasis web yang dibangun dengan Laravel, Filament, dan modern technology stack.
 
-## About Laravel
+## 📋 Daftar Isi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [Fitur Utama](#fitur-utama)
+- [Persyaratan Sistem](#persyaratan-sistem)
+- [Instalasi](#instalasi)
+- [Konfigurasi](#konfigurasi)
+- [Penggunaan](#penggunaan)
+- [Testing](#testing)
+- [Struktur Proyek](#struktur-proyek)
+- [Kontribusi](#kontribusi)
+- [Lisensi](#lisensi)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Autentikasi & Otorisasi**: Sistem login dengan role-based access control
+- **Admin Panel**: Dashboard interaktif dengan Filament
+- **Manajemen Pengguna**: Kelola pengguna dan role dengan mudah
+- **Permission Management**: Sistem permission granular untuk kontrol akses
+- **API Support**: Dukungan API untuk integrasi
+- **Real-time Updates**: Livewire untuk update real-time
 
-## Learning Laravel
+## 🖥️ Persyaratan Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **PHP**: ^8.2
+- **Composer**: ^2.0
+- **Node.js**: ^18.0
+- **npm**: ^9.0
+- **Database**: MySQL 8.0+ atau PostgreSQL 13+
+- **Mail**: SMTP Server (untuk fitur email)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📥 Instalasi
 
-## Laravel Sponsors
+### 1. Clone Repository
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone <repository-url>
+cd project-management
+```
 
-### Premium Partners
+### 2. Install Dependencies
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+# Install PHP dependencies
+composer install
 
-## Contributing
+# Install Node.js dependencies
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Setup Environment
 
-## Code of Conduct
+```bash
+# Copy file .env
+cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Generate application key
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 4. Database Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Run migrations
+php artisan migrate
 
-## License
+# Seed database (opsional)
+php artisan db:seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Build Assets
+
+```bash
+# Development mode
+npm run dev
+
+# Production mode
+npm run build
+```
+
+## ⚙️ Konfigurasi
+
+### Database Connection
+
+Edit file `.env`:
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=project_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Mail Configuration
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your_username
+MAIL_PASSWORD=your_password
+MAIL_FROM_ADDRESS=your@email.com
+```
+
+### Filament Setup
+
+```bash
+php artisan filament:install
+```
+
+## 🚀 Penggunaan
+
+### Menjalankan Development Server
+
+```bash
+# Terminal 1: Laravel development server
+php artisan serve
+
+# Terminal 2: Vite dev server
+npm run dev
+```
+
+Server akan berjalan di `http://localhost:8000`
+
+### Akses Admin Panel
+
+Kunjungi `http://localhost:8000/admin` untuk mengakses Filament admin panel.
+
+### Membuat Resource Baru di Filament
+
+```bash
+php artisan make:filament-resource ResourceName
+```
+
+### Membuat Migration
+
+```bash
+php artisan make:migration create_table_name
+```
+
+## 🧪 Testing
+
+Jalankan test suite dengan Pest:
+
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test file
+php artisan test tests/Feature/ExampleTest.php
+
+# Run with coverage
+php artisan test --coverage
+```
+
+## 📁 Struktur Proyek
+
+```
+project-management/
+├── app/
+│   ├── Filament/          # Filament resources dan components
+│   ├── Http/
+│   │   └── Controllers/   # Request handlers
+│   ├── Models/            # Eloquent models
+│   ├── Policies/          # Authorization policies
+│   └── Providers/         # Service providers
+├── config/                # Configuration files
+├── database/
+│   ├── factories/         # Model factories
+│   ├── migrations/        # Database migrations
+│   └── seeders/           # Database seeders
+├── resources/
+│   ├── css/               # CSS files
+│   ├── js/                # JavaScript files
+│   └── views/             # Blade templates
+├── routes/                # Route definitions
+├── storage/               # File storage
+├── tests/                 # Test files
+├── bootstrap/             # Bootstrap files
+├── public/                # Public assets
+└── vendor/                # Composer dependencies
+```
+
+## 🔐 Keamanan
+
+- Implementasi CSRF protection
+- Password hashing dengan bcrypt
+- SQL injection protection (Eloquent ORM)
+- XSS protection
+- Authorization dengan policies dan roles
+
+## 📦 Dependencies Utama
+
+- **Laravel 11**: Web framework
+- **Filament**: Admin panel
+- **Livewire**: Real-time components
+- **Spatie Permissions**: Role & permission management
+- **Pest**: Testing framework
+- **Vite**: Asset bundler
+
+## 🤝 Kontribusi
+
+1. Fork repository ini
+2. Buat feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push ke branch (`git push origin feature/AmazingFeature`)
+5. Buat Pull Request
+
+## 📝 Lisensi
+
+Proyek ini dilisensikan di bawah lisensi MIT - lihat file [LICENSE](LICENSE) untuk detail.
+
+## 📧 Support
+
+Untuk pertanyaan atau masalah, silakan buat issue di repository ini atau hubungi tim development.
+
+---
+
+**Last Updated**: 29 January 2026
